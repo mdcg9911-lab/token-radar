@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <p class="kicker">TOKEN RADAR &middot; DEFI LLAMA SNAPSHOT <span id="asof"></span></p>
+    <h1>Which protocol launches the next big token?</h1>
+    <p class="lede">Every protocol DefiLlama tracks that <strong>records no token yet</strong>, ranked by what its token would be worth — priced off the tokens its own category already trades, times the odds it ever launches. Click any row for the maths and the farm plan.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on">Board</button>
+  <button data-tab="live">Already trading</button>
+  <button data-tab="method">Method &amp; peers</button>
+</nav>
+<main>
+  <section id="tab-board">
+    <div class="controls">
+      <label>Search <input id="q" type="search" placeholder="name or slug…" autocomplete="off"></label>
+      <label>Category <select id="cat"></select></label>
+      <label>Chain <select id="chain"></select></label>
+      <label class="check"><input id="wl" type="checkbox"> Watchlist only</label>
+      <label>Sort <select id="sort">
+        <option value="implied">Implied value ↓</option>
+        <option value="tvl">TVL ↓</option>
+        <option value="growth">7d change ↓</option>
+        <option value="age">Age ↓</option>
+        <option value="odds">Launch odds ↓</option>
+      </select></label>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="table-wrap">
+      <table id="board">
+        <thead><tr>
+          <th>#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+          <th class="num">TVL</th><th class="num">7d</th><th class="num">Age</th>
+          <th class="num">Peer ×</th><th class="num">Odds</th><th class="num">Implied value</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="note">Implied value = TVL × peer multiple (median market-cap / TVL of the category's live tokens) × launch odds. “Records no token” means DefiLlama's record carries no market cap, CoinGecko id or symbol — it is not proof the protocol has no token. Not financial advice.</p>
+    <section id="detail" class="detail" hidden></section>
+  </section>
+  <section id="tab-live" hidden>
+    <h2>Already trading — the peers that price the board</h2>
+    <p class="lede">These protocols record a token and a market cap, so the board shows the market's own value for them instead of a model's. Their market-cap / TVL ratios are the peer multiples the board is priced from.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Protocol</th><th>Category</th><th>Chains</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7d</th></tr></thead>
+      <tbody id="live-rows"></tbody>
+    </table></div>
+  </section>
+  <section id="tab-method" hidden>
+    <h2>Method — nothing here is a hardcoded list of names</h2>
+    <div id="method"></div>
+    <h3>Peer multiples by category</h3>
+    <p class="lede">Median market-cap / TVL of each category's live-token protocols (fewer than 3 live peers falls back to the global median). The board's implied FDV is TVL × this multiple.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Category</th><th class="num">Live peers</th><th class="num">Peer multiple</th><th class="num">Category token rate</th></tr></thead>
+      <tbody id="peer-rows"></tbody>
+    </table></div>
+  </section>
+</main>
+<footer>
+  <p>Token Radar · model <span id="modelver"></span> · snapshot <span id="src"></span> · static page, no network: every number on it ships in data.js beside this page.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
